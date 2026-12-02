@@ -1,14 +1,14 @@
 #!/bin/bash
-#SBATCH --job-name=qwen35-grpo-sft_img_only_thinking_budget_2048
+#SBATCH --job-name=qwen35-grpo-sft_img_only_thinking_budget_1024_unfiltered_2000samples
 #SBATCH --partition=quad
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=16
 #SBATCH --gpus-per-node=1
 #SBATCH --mem=256G
-#SBATCH --time=12:00:00
+#SBATCH --time=35:00:00
 #SBATCH --account PAS3526
-#SBATCH --output=logs/qwen35-grpo-sft_img_only_thinking_budget_2048.out
+#SBATCH --output=logs/qwen35-grpo-sft_img_only_thinking_budget_1024_unfiltered_2000samples.out
 
 set -euo pipefail
 
@@ -37,8 +37,11 @@ export NGPUS=1
 export SFT_ADAPTER=/fs/scratch/PAS3526/advikaa/output/qwen_vqa_lora_with_answer_correct_only_img_1000/v0-20261125-165214/last-checkpoint
 
 # Dataset
-export TRAIN_FILE=/fs/scratch/PAS3526/ICPO_5539/RL_dataset/prepared_with_answer_correct_only_img_NEW_PROMPT.parquet
-export VAL_FILE=/fs/scratch/PAS3526/ICPO_5539/RL_dataset/prepared_without_answer_correct_only_img_VALIDATION_NEW_PROMPT.parquet
+#export TRAIN_FILE=/fs/scratch/PAS3526/ICPO_5539/RL_dataset/prepared_with_answer_correct_only_img_NEW_PROMPT.parquet
+#export VAL_FILE=/fs/scratch/PAS3526/ICPO_5539/RL_dataset/prepared_without_answer_correct_only_img_VALIDATION_NEW_PROMPT.parquet
+export TRAIN_FILE=/fs/scratch/PAS3526/ICPO_5539/RL_dataset/train_balanced_2000_seed42.parquet
+export VAL_FILE=/fs/scratch/PAS3526/ICPO_5539/RL_dataset/val_balanced_200_seed42.parquet
+
 
 mkdir -p "$HF_HOME"
 

@@ -28,8 +28,8 @@ SFT_ADAPTER="${SFT_ADAPTER:-}"
 TRAIN_FILE="${TRAIN_FILE:-$DATA_ROOT/train_smoke.parquet}"
 VAL_FILE="${VAL_FILE:-$DATA_ROOT/val_smoke.parquet}"
 
-# OUTPUT_DIR=/fs/scratch/PAS3526/ICPO_5539/grpo_outputs/sft_lora_FULL_1024
-OUTPUT_DIR=/fs/scratch/PAS3526/ICPO_5539/grpo_outputs/sft_lora_FULL_2048
+OUTPUT_DIR=/fs/scratch/PAS3526/ICPO_5539/grpo_outputs/sft_lora_FULL_1024_unfiltered_2000samples
+# OUTPUT_DIR=/fs/scratch/PAS3526/ICPO_5539/grpo_outputs/sft_lora_FULL_2048
 
 PYTHON="$VERL_ROOT/.venv/bin/python"
 
@@ -48,8 +48,8 @@ ROLLOUT_TP=1
 ROLLOUT_GPU_MEM_UTIL=0.35
 
 MAX_PROMPT_LENGTH=8192
-# MAX_RESPONSE_LENGTH=2048
-MAX_RESPONSE_LENGTH=2400 # 2400 response lengh for 2048 thinking budget
+MAX_RESPONSE_LENGTH=2048
+# MAX_RESPONSE_LENGTH=2400 # 2400 response lengh for 2048 thinking budget
 # MAX_RESPONSE_LENGTH=4200 # 4200 response lenght for 4098 thinking budget
 MAX_MODEL_LEN=$((MAX_PROMPT_LENGTH + MAX_RESPONSE_LENGTH))
 

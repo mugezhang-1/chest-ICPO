@@ -12,9 +12,8 @@ conda activate ICPO
 # training set
 python scripts/rl/prepare_dataset.py \
     --input /fs/scratch/PAS3526/advikaa/prepared_with_answer_correct_only_img/train.jsonl \
-    --output /fs/scratch/PAS3526/ICPO_5539/RL_dataset/prepared_with_answer_correct_only_img.parquet \
-    --split train \
-    --concise-reasoning
+    --output /fs/scratch/PAS3526/ICPO_5539/RL_dataset/prepared_with_answer_correct_only_img_NEW_PROMPT.parquet \
+    --split train
 
 # validation set
 python scripts/rl/prepare_dataset.py \
@@ -25,6 +24,17 @@ python scripts/rl/prepare_dataset.py \
 """
 
 OLD_INSTRUCTION = ("Return only the letter of the correct option.")
+
+def temporal_instruction(num_images: int) -> str:
+    return (
+        f"The following {num_images} chest X-ray images are from "
+        f"the same patient, labeled T1 to T{num_images} "
+        "in chronological order.\n"
+        f"Image 1 corresponds to T1, Image 2 to T2, "
+        f"and so on through Image {num_images} (T{num_images}).\n"
+        "The images are presented from earliest to latest.\n\n"
+    )
+
 
 CONCISE_INSTRUCTION = (
     "Reason in at most 3 short sentences and 256 tokens.\n"
@@ -59,6 +69,10 @@ def convert_sample(sample, idx, split, check_images=True,concise_reasoning=False
 
     if not image_paths:
         raise ValueError(f"Row {idx}: missing images")
+
+    # Explicitly explain temporal ordering to the model.
+    content = messages[-1]["content"]
+    messages[-1]["content"] = temporal_instruction(len(image_paths)) + content
 
     # Ensure each <image> placeholder has an image.
     num_placeholders = sum(m["content"].count("<image>") for m in messages)

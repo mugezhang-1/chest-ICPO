@@ -39,3 +39,4 @@ slurm-*.out
 yusen.md
 *.out
 *.log
+*.csv

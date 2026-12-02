@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --job-name=qwen35-grpo-sft_img_only_thinking_budget_1024
+#SBATCH --job-name=qwen35-grpo-sft_img_only_thinking_budget_2048
 #SBATCH --partition=quad
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
@@ -8,7 +8,7 @@
 #SBATCH --mem=256G
 #SBATCH --time=12:00:00
 #SBATCH --account PAS3526
-#SBATCH --output=logs/qwen35-grpo-sft_img_only_thinking_budget_1024.out
+#SBATCH --output=logs/qwen35-grpo-sft_img_only_thinking_budget_2048.out
 
 set -euo pipefail
 

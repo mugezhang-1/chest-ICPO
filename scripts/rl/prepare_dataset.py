@@ -18,9 +18,8 @@ python scripts/rl/prepare_dataset.py \
 # validation set
 python scripts/rl/prepare_dataset.py \
     --input /fs/scratch/PAS3526/advikaa/prepared_without_answer_correct_only_img/train.jsonl \
-    --output /fs/scratch/PAS3526/ICPO_5539/RL_dataset/prepared_without_answer_correct_only_img_VALIDATION.parquet \
-    --split validation \
-    --concise-reasoning
+    --output /fs/scratch/PAS3526/ICPO_5539/RL_dataset/prepared_without_answer_correct_only_img_VALIDATION_NEW_PROMPT.parquet \
+    --split validation
 """
 
 OLD_INSTRUCTION = ("Return only the letter of the correct option.")

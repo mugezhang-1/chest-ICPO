@@ -37,8 +37,8 @@ export NGPUS=1
 export SFT_ADAPTER=/fs/scratch/PAS3526/advikaa/output/qwen_vqa_lora_with_answer_correct_only_img_1000/v0-20261125-165214/last-checkpoint
 
 # Dataset
-export TRAIN_FILE=/fs/scratch/PAS3526/ICPO_5539/RL_dataset/prepared_with_answer_correct_only_img.parquet
-export VAL_FILE=/fs/scratch/PAS3526/ICPO_5539/RL_dataset/prepared_without_answer_correct_only_img_VALIDATION.parquet
+export TRAIN_FILE=/fs/scratch/PAS3526/ICPO_5539/RL_dataset/prepared_with_answer_correct_only_img_NEW_PROMPT.parquet
+export VAL_FILE=/fs/scratch/PAS3526/ICPO_5539/RL_dataset/prepared_without_answer_correct_only_img_VALIDATION_NEW_PROMPT.parquet
 
 mkdir -p "$HF_HOME"
 

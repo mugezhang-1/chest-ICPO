@@ -28,7 +28,8 @@ SFT_ADAPTER="${SFT_ADAPTER:-}"
 TRAIN_FILE="${TRAIN_FILE:-$DATA_ROOT/train_smoke.parquet}"
 VAL_FILE="${VAL_FILE:-$DATA_ROOT/val_smoke.parquet}"
 
-OUTPUT_DIR=/fs/scratch/PAS3526/ICPO_5539/grpo_outputs/sft_lora_FULL_1024
+OUTPUT_DIR=/fs/scratch/PAS3526/ICPO_5539/grpo_outputs/sft_lora_FULL_1024_unfiltered_2000samples
+# OUTPUT_DIR=/fs/scratch/PAS3526/ICPO_5539/grpo_outputs/sft_lora_FULL_2048
 
 PYTHON="$VERL_ROOT/.venv/bin/python"
 
